@@ -112,8 +112,16 @@ else:
     err('config.ini: expected open_path=true for this package')
 if 'relation' in cfg and not isinstance(cfg['relation'], list):
     err('config.ini: relation must be a list')
-if 'depend' in cfg:
-    err('config.ini: do not set depend in a deb config.ini (Docker-only field)')
+depend = cfg.get('depend')
+if depend is not None:
+    if not isinstance(depend, list):
+        err('config.ini: depend must be a list')
+    else:
+        for d in depend:
+            if not isinstance(d, str) or not d.strip():
+                err('config.ini: depend entries must be non-empty strings')
+if 'DockerEngine' not in (cfg.get('depend') or []):
+    err('config.ini: depend must include DockerEngine')
 
 icon = str(cfg.get('icon', ''))
 if icon != f'/images/icons/{appid}.svg':

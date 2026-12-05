@@ -2,180 +2,180 @@
 name = "PG Back Web"
 auth = "明日晴"
 descript = "面向 TOS 7 的 PostgreSQL 备份与恢复 Web 管理应用，基于开源项目 PG Back Web。"
-release_note = "0.5.2+3：TOS deb 打包修订。"
-important = "需要安装并启用 DockerEngine。AGPL-3.0，源码：https://github.com/eduardolat/pgbackweb"
+release_note = "0.5.2+4：TOS deb 打包修订。"
+important = "AGPL-3.0，源码：https://github.com/eduardolat/pgbackweb"
 
 [zh-hk]
 name = "PG Back Web"
 auth = "明日晴"
 descript = "面向 TOS 7 的 PostgreSQL 備份與還原 Web 管理應用，基於開源專案 PG Back Web。"
-release_note = "0.5.2+3：TOS deb 打包修訂。"
-important = "需要安裝並啟用 DockerEngine。AGPL-3.0，原始碼：https://github.com/eduardolat/pgbackweb"
+release_note = "0.5.2+4：TOS deb 打包修訂。"
+important = "AGPL-3.0，原始碼：https://github.com/eduardolat/pgbackweb"
 
 [en-us]
 name = "PG Back Web"
 auth = "明日晴"
 descript = "PostgreSQL backup and restore with a web UI for TOS 7, based on the open-source PG Back Web project."
-release_note = "0.5.2+3: TOS deb packaging revision."
-important = "Requires DockerEngine. AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
+release_note = "0.5.2+4: TOS deb packaging revision."
+important = "AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
 
 [ko-kr]
 name = "PG Back Web"
 auth = "明日晴"
 descript = "PostgreSQL backup and restore with a web UI for TOS 7, based on the open-source PG Back Web project."
-release_note = "0.5.2+3: TOS deb packaging revision."
-important = "Requires DockerEngine. AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
+release_note = "0.5.2+4: TOS deb packaging revision."
+important = "AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
 
 [ja-jp]
 name = "PG Back Web"
 auth = "明日晴"
 descript = "PostgreSQL backup and restore with a web UI for TOS 7, based on the open-source PG Back Web project."
-release_note = "0.5.2+3: TOS deb packaging revision."
-important = "Requires DockerEngine. AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
+release_note = "0.5.2+4: TOS deb packaging revision."
+important = "AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
 
 [de-de]
 name = "PG Back Web"
 auth = "明日晴"
 descript = "PostgreSQL backup and restore with a web UI for TOS 7, based on the open-source PG Back Web project."
-release_note = "0.5.2+3: TOS deb packaging revision."
-important = "Requires DockerEngine. AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
+release_note = "0.5.2+4: TOS deb packaging revision."
+important = "AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
 
 [fr-fr]
 name = "PG Back Web"
 auth = "明日晴"
 descript = "PostgreSQL backup and restore with a web UI for TOS 7, based on the open-source PG Back Web project."
-release_note = "0.5.2+3: TOS deb packaging revision."
-important = "Requires DockerEngine. AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
+release_note = "0.5.2+4: TOS deb packaging revision."
+important = "AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
 
 [it-it]
 name = "PG Back Web"
 auth = "明日晴"
 descript = "PostgreSQL backup and restore with a web UI for TOS 7, based on the open-source PG Back Web project."
-release_note = "0.5.2+3: TOS deb packaging revision."
-important = "Requires DockerEngine. AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
+release_note = "0.5.2+4: TOS deb packaging revision."
+important = "AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
 
 [es-es]
 name = "PG Back Web"
 auth = "明日晴"
 descript = "PostgreSQL backup and restore with a web UI for TOS 7, based on the open-source PG Back Web project."
-release_note = "0.5.2+3: TOS deb packaging revision."
-important = "Requires DockerEngine. AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
+release_note = "0.5.2+4: TOS deb packaging revision."
+important = "AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
 
 [hu-hu]
 name = "PG Back Web"
 auth = "明日晴"
 descript = "PostgreSQL backup and restore with a web UI for TOS 7, based on the open-source PG Back Web project."
-release_note = "0.5.2+3: TOS deb packaging revision."
-important = "Requires DockerEngine. AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
+release_note = "0.5.2+4: TOS deb packaging revision."
+important = "AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
 
 [pl-pl]
 name = "PG Back Web"
 auth = "明日晴"
 descript = "PostgreSQL backup and restore with a web UI for TOS 7, based on the open-source PG Back Web project."
-release_note = "0.5.2+3: TOS deb packaging revision."
-important = "Requires DockerEngine. AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
+release_note = "0.5.2+4: TOS deb packaging revision."
+important = "AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
 
 [tr-tr]
 name = "PG Back Web"
 auth = "明日晴"
 descript = "PostgreSQL backup and restore with a web UI for TOS 7, based on the open-source PG Back Web project."
-release_note = "0.5.2+3: TOS deb packaging revision."
-important = "Requires DockerEngine. AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
+release_note = "0.5.2+4: TOS deb packaging revision."
+important = "AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
 
 [ru-ru]
 name = "PG Back Web"
 auth = "明日晴"
 descript = "PostgreSQL backup and restore with a web UI for TOS 7, based on the open-source PG Back Web project."
-release_note = "0.5.2+3: TOS deb packaging revision."
-important = "Requires DockerEngine. AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
+release_note = "0.5.2+4: TOS deb packaging revision."
+important = "AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
 
 [pt-pt]
 name = "PG Back Web"
 auth = "明日晴"
 descript = "PostgreSQL backup and restore with a web UI for TOS 7, based on the open-source PG Back Web project."
-release_note = "0.5.2+3: TOS deb packaging revision."
-important = "Requires DockerEngine. AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
+release_note = "0.5.2+4: TOS deb packaging revision."
+important = "AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
 
 [cs-cz]
 name = "PG Back Web"
 auth = "明日晴"
 descript = "PostgreSQL backup and restore with a web UI for TOS 7, based on the open-source PG Back Web project."
-release_note = "0.5.2+3: TOS deb packaging revision."
-important = "Requires DockerEngine. AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
+release_note = "0.5.2+4: TOS deb packaging revision."
+important = "AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
 
 [da-dk]
 name = "PG Back Web"
 auth = "明日晴"
 descript = "PostgreSQL backup and restore with a web UI for TOS 7, based on the open-source PG Back Web project."
-release_note = "0.5.2+3: TOS deb packaging revision."
-important = "Requires DockerEngine. AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
+release_note = "0.5.2+4: TOS deb packaging revision."
+important = "AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
 
 [nl-nl]
 name = "PG Back Web"
 auth = "明日晴"
 descript = "PostgreSQL backup and restore with a web UI for TOS 7, based on the open-source PG Back Web project."
-release_note = "0.5.2+3: TOS deb packaging revision."
-important = "Requires DockerEngine. AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
+release_note = "0.5.2+4: TOS deb packaging revision."
+important = "AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
 
 [nb-no]
 name = "PG Back Web"
 auth = "明日晴"
 descript = "PostgreSQL backup and restore with a web UI for TOS 7, based on the open-source PG Back Web project."
-release_note = "0.5.2+3: TOS deb packaging revision."
-important = "Requires DockerEngine. AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
+release_note = "0.5.2+4: TOS deb packaging revision."
+important = "AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
 
 [sv-se]
 name = "PG Back Web"
 auth = "明日晴"
 descript = "PostgreSQL backup and restore with a web UI for TOS 7, based on the open-source PG Back Web project."
-release_note = "0.5.2+3: TOS deb packaging revision."
-important = "Requires DockerEngine. AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
+release_note = "0.5.2+4: TOS deb packaging revision."
+important = "AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
 
 [el-gr]
 name = "PG Back Web"
 auth = "明日晴"
 descript = "PostgreSQL backup and restore with a web UI for TOS 7, based on the open-source PG Back Web project."
-release_note = "0.5.2+3: TOS deb packaging revision."
-important = "Requires DockerEngine. AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
+release_note = "0.5.2+4: TOS deb packaging revision."
+important = "AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
 
 [ro-ro]
 name = "PG Back Web"
 auth = "明日晴"
 descript = "PostgreSQL backup and restore with a web UI for TOS 7, based on the open-source PG Back Web project."
-release_note = "0.5.2+3: TOS deb packaging revision."
-important = "Requires DockerEngine. AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
+release_note = "0.5.2+4: TOS deb packaging revision."
+important = "AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
 
 [th-th]
 name = "PG Back Web"
 auth = "明日晴"
 descript = "PostgreSQL backup and restore with a web UI for TOS 7, based on the open-source PG Back Web project."
-release_note = "0.5.2+3: TOS deb packaging revision."
-important = "Requires DockerEngine. AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
+release_note = "0.5.2+4: TOS deb packaging revision."
+important = "AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
 
 [vi-vn]
 name = "PG Back Web"
 auth = "明日晴"
 descript = "PostgreSQL backup and restore with a web UI for TOS 7, based on the open-source PG Back Web project."
-release_note = "0.5.2+3: TOS deb packaging revision."
-important = "Requires DockerEngine. AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
+release_note = "0.5.2+4: TOS deb packaging revision."
+important = "AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
 
 [id-id]
 name = "PG Back Web"
 auth = "明日晴"
 descript = "PostgreSQL backup and restore with a web UI for TOS 7, based on the open-source PG Back Web project."
-release_note = "0.5.2+3: TOS deb packaging revision."
-important = "Requires DockerEngine. AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
+release_note = "0.5.2+4: TOS deb packaging revision."
+important = "AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
 
 [ar-sa]
 name = "PG Back Web"
 auth = "明日晴"
 descript = "PostgreSQL backup and restore with a web UI for TOS 7, based on the open-source PG Back Web project."
-release_note = "0.5.2+3: TOS deb packaging revision."
-important = "Requires DockerEngine. AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
+release_note = "0.5.2+4: TOS deb packaging revision."
+important = "AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
 
 [he-il]
 name = "PG Back Web"
 auth = "明日晴"
 descript = "PostgreSQL backup and restore with a web UI for TOS 7, based on the open-source PG Back Web project."
-release_note = "0.5.2+3: TOS deb packaging revision."
-important = "Requires DockerEngine. AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
+release_note = "0.5.2+4: TOS deb packaging revision."
+important = "AGPL-3.0 source: https://github.com/eduardolat/pgbackweb"
