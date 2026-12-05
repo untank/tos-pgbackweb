@@ -1,0 +1,20 @@
+#!/bin/bash
+set -e
+
+APPID="@APPID@"
+SYSTEM_ID="@SYSTEM_ID@"
+APP_ROOT="/usr/local/${APPID}"
+
+# Stop the old service before dpkg replaces files.
+systemctl stop "${SYSTEM_ID}.service" 2>/dev/null || true
+
+# Legacy tpk sysv entry: remove so appservice-init does not recreate it and
+# compete with the packaged systemd unit.
+if [ -L "/etc/init.d/${APPID}" ]; then
+    rm -f "/etc/init.d/${APPID}"
+fi
+if [ -L "${APP_ROOT}" ] && [ -f "${APP_ROOT}/init.d/service" ]; then
+    rm -f "${APP_ROOT}/init.d/service"
+fi
+
+exit 0

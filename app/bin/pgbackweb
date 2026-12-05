@@ -1,0 +1,44 @@
+#!/bin/bash
+# TOS deb wrapper: run PG Back Web through the installed DockerEngine.
+# TOS-DEB-DOCKER-WRAPPER: the systemd unit runs as root because
+# /var/run/docker.sock is root:root 0660 on TOS and no docker group exists.
+set -euo pipefail
+
+APP_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$APP_ROOT"
+
+DOCKER="${DOCKER:-}"
+if [ -z "$DOCKER" ] || [ ! -x "$DOCKER" ]; then
+    for candidate in /Volume*/@apps/DockerEngine/dockerd/bin/docker; do
+        if [ -x "$candidate" ]; then
+            DOCKER="$candidate"
+            break
+        fi
+    done
+fi
+if [ -z "$DOCKER" ] || [ ! -x "$DOCKER" ]; then
+    DOCKER="$(command -v docker || true)"
+fi
+if [ -z "$DOCKER" ] || [ ! -x "$DOCKER" ]; then
+    echo "ERROR: DockerEngine not found (install/enable it in App Center)" >&2
+    exit 1
+fi
+
+case "${1:-}" in
+    up)
+        # Do not use --wait here: compose can report a transient unhealthy
+        # state during the app's start_period and fail the systemd unit.
+        # Health is verified by the lifecycle checks after start.
+        exec "$DOCKER" compose -f docker-compose.yml up -d
+        ;;
+    down)
+        exec "$DOCKER" compose -f docker-compose.yml down
+        ;;
+    ps)
+        exec "$DOCKER" compose -f docker-compose.yml ps
+        ;;
+    *)
+        echo "usage: $0 up|down|ps" >&2
+        exit 2
+        ;;
+esac

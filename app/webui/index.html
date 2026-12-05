@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PG Back Web</title>
+</head>
+<body>
+  <p>PG Back Web is running. <a id="open" href="#">Open the web UI</a>.</p>
+  <script>
+    document.getElementById('open').href = 'http://' + location.hostname + ':8085/';
+  </script>
+</body>
+</html>

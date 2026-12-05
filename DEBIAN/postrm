@@ -1,0 +1,69 @@
+#!/bin/bash
+set -e
+
+APPID="@APPID@"
+SYSTEM_ID="@SYSTEM_ID@"
+APP_ROOT="/usr/local/${APPID}"
+UNIT_LINK="/lib/systemd/system/${SYSTEM_ID}.service"
+
+case "$1" in
+    remove|purge)
+        systemctl stop "${SYSTEM_ID}.service" 2>/dev/null || true
+        systemctl disable "${SYSTEM_ID}.service" 2>/dev/null || true
+
+        # Best effort: tear down containers. The compose file may already be
+        # gone, so fall back to removing the fixed container names.
+        if [ -x "${APP_ROOT}/bin/pgbackweb" ]; then
+            "${APP_ROOT}/bin/pgbackweb" down >/dev/null 2>&1 || true
+        else
+            DOCKER=""
+            for candidate in /Volume*/@apps/DockerEngine/dockerd/bin/docker; do
+                if [ -x "$candidate" ]; then DOCKER="$candidate"; break; fi
+            done
+            if [ -n "$DOCKER" ]; then
+                "$DOCKER" rm -f "${APPID}" "${APPID}-db" >/dev/null 2>&1 || true
+            fi
+        fi
+
+        # Remove both autostart marker generations.
+        rm -f "/etc/app.d/${SYSTEM_ID}" "/etc/sc.d/${SYSTEM_ID}" 2>/dev/null || true
+
+        # Remove the linked unit only when it points at this application.
+        if [ -L "${UNIT_LINK}" ]; then
+            case "$(readlink "${UNIT_LINK}")" in
+                *"/@apps/${APPID}/"*|"${APP_ROOT}/"*)
+                    rm -f "${UNIT_LINK}"
+                    ;;
+            esac
+        fi
+        for link in "/etc/systemd/system/${SYSTEM_ID}.service" \
+                    "/etc/systemd/system/multi-user.target.wants/${SYSTEM_ID}.service"; do
+            if [ -L "$link" ]; then
+                case "$(readlink "$link")" in
+                    *"/@apps/${APPID}/"*|"${APP_ROOT}/"*)
+                        rm -f "$link"
+                        ;;
+                esac
+            fi
+        done
+
+        if [ -L "/etc/init.d/${APPID}" ]; then
+            rm -f "/etc/init.d/${APPID}"
+        fi
+        if [ -L "/usr/www/${APPID}" ]; then
+            rm -f "/usr/www/${APPID}"
+        fi
+
+        # Never delete app data: data/, backups/, pgdata/ are user data.
+        # App Center clean=true removes the whole @apps/<id> tree; that is the
+        # platform's decision, not the package's.
+        systemctl daemon-reload 2>/dev/null || true
+        ;;
+    upgrade|failed-upgrade)
+        ;;
+    *)
+        echo "postrm called with unknown argument: $1" >&2
+        ;;
+esac
+
+exit 0

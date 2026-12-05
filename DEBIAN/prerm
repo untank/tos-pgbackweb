@@ -1,0 +1,24 @@
+#!/bin/bash
+set -e
+
+APPID="@APPID@"
+SYSTEM_ID="@SYSTEM_ID@"
+APP_ROOT="/usr/local/${APPID}"
+
+case "$1" in
+    remove|deconfigure)
+        # Stop containers while the compose file is still on disk.
+        systemctl stop "${SYSTEM_ID}.service" 2>/dev/null || true
+        if [ -x "${APP_ROOT}/bin/pgbackweb" ]; then
+            "${APP_ROOT}/bin/pgbackweb" down >/dev/null 2>&1 || true
+        fi
+        ;;
+    upgrade|failed-upgrade)
+        # Keep the service running across an upgrade; the new postinst handles it.
+        ;;
+    *)
+        echo "prerm called with unknown argument: $1" >&2
+        ;;
+esac
+
+exit 0

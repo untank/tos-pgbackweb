@@ -1,0 +1,58 @@
+#!/bin/bash
+set -e
+
+APPID="@APPID@"
+SYSTEM_ID="@SYSTEM_ID@"
+APP_USER="@USER@"
+APP_GROUP="@GROUP@"
+APP_ROOT="/usr/local/${APPID}"
+UNIT_SRC="${APP_ROOT}/init.d/${SYSTEM_ID}.service"
+UNIT_LINK="/lib/systemd/system/${SYSTEM_ID}.service"
+
+case "$1" in
+    configure)
+        systemctl stop "${SYSTEM_ID}.service" 2>/dev/null || true
+
+        # Runtime directories. The platform creates @apps/<id> before unpack,
+        # so APP_ROOT is normally a symlink to the selected volume.
+        # Docker containers run as 1000:1000 and 999:999, not as APP_USER.
+        mkdir -p "${APP_ROOT}/data" "${APP_ROOT}/backups" "${APP_ROOT}/pgdata" "${APP_ROOT}/logs"
+        chown -R 1000:1000 "${APP_ROOT}/data" "${APP_ROOT}/backups" 2>/dev/null || true
+        chown -R 999:999 "${APP_ROOT}/pgdata" 2>/dev/null || true
+
+        # Refresh the placeholder WebUI. The platform's post-install only
+        # unpacks webui.bz2 when <root>/webui does not exist.
+        rm -rf "${APP_ROOT}/webui"
+        if [ -f "${APP_ROOT}/webui.bz2" ]; then
+            mkdir -p "${APP_ROOT}/webui"
+            tar -xf "${APP_ROOT}/webui.bz2" -C "${APP_ROOT}/webui" 2>/dev/null || true
+        fi
+
+        # Legacy tpk display links. The platform recreates its own links.
+        if [ -L "/usr/www/${APPID}" ]; then
+            rm -f "/usr/www/${APPID}"
+        fi
+        if [ -L "/etc/init.d/${APPID}" ]; then
+            rm -f "/etc/init.d/${APPID}"
+        fi
+
+        # Register the unit as a linked unit. appservice-init is idempotent
+        # and will do the same; doing it here also helps a direct dpkg install.
+        if [ -f "${UNIT_SRC}" ]; then
+            ln -sfn "${UNIT_SRC}" "${UNIT_LINK}"
+        fi
+        systemctl daemon-reload 2>/dev/null || true
+
+        # Do NOT enable the unit and do NOT write /etc/app.d or /etc/sc.d.
+        # The App Center owns start/stop and boot autostart. Do not start here:
+        # the platform starts the app after post-install, and images may still
+        # need to be pulled.
+        ;;
+    abort-upgrade|abort-remove|abort-deconfigure)
+        ;;
+    *)
+        echo "postinst called with unknown argument: $1" >&2
+        ;;
+esac
+
+exit 0
