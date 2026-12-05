@@ -96,6 +96,8 @@ into the package.
   `clean=false`, and reinstalled on TOS `7.1.0498-beta` with App Center
   `1.1.0012`. The health endpoint returned `{"server_healthy":true}`; data was
   retained across upgrade and reinstall.
+- The systemd unit keeps a supervisor process (`Type=simple`) so App Center's
+  start check sees a live main process; cold start after install was validated.
 - aarch64: built and statically validated; no ARM hardware install was
   performed.
 
