@@ -31,6 +31,13 @@ case "${1:-}" in
         # Health is verified by the lifecycle checks after start.
         exec "$DOCKER" compose -f docker-compose.yml up -d
         ;;
+    run)
+        # App Center's start check expects a live main process. Start the
+        # containers, then keep the unit active with a supervisor process;
+        # ExecStop tears the containers down.
+        "$DOCKER" compose -f docker-compose.yml up -d
+        exec sleep infinity
+        ;;
     down)
         exec "$DOCKER" compose -f docker-compose.yml down
         ;;
@@ -38,7 +45,7 @@ case "${1:-}" in
         exec "$DOCKER" compose -f docker-compose.yml ps
         ;;
     *)
-        echo "usage: $0 up|down|ps" >&2
+        echo "usage: $0 up|run|down|ps" >&2
         exit 2
         ;;
 esac

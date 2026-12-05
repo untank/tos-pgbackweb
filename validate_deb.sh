@@ -134,8 +134,8 @@ if not os.path.isfile(unit):
     err(f'missing unit: init.d/{system_id}.service')
 else:
     text = open(unit, encoding='utf-8').read()
-    if 'ExecStart=' not in text or f'/bin/{appid} up' not in text:
-        err(f'unit: ExecStart must run bin/{appid} up')
+    if 'ExecStart=' not in text or f'/bin/{appid} run' not in text:
+        err(f'unit: ExecStart must run bin/{appid} run')
     if re.search(r'^Restart=', text, re.M):
         err('unit: Restart= must be omitted (platform manages lifecycle)')
     if re.search(r'^PrivateTmp=(true|yes|1)$', text, re.M | re.I):

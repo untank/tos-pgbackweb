@@ -1,6 +1,6 @@
 # PG Back Web for TOS 7 · x86_64 / aarch64 deb
 
-TOS 7 deb packaging for PG Back Web 0.5.2 (package version `0.5.2+2`).
+TOS 7 deb packaging for PG Back Web 0.5.2 (package version `0.5.2+3`).
 The package runs the upstream `eduardolat/pgbackweb:0.5.2` and `postgres:18`
 images through the DockerEngine installed from App Center.
 

@@ -9,14 +9,15 @@ StartLimitIntervalSec=120
 [Service]
 # TOS-DEB-DOCKER-WRAPPER: root is required for /var/run/docker.sock (root:root 0660).
 # The application containers still run as non-root (1000:1000 and 999:999).
-Type=oneshot
-RemainAfterExit=yes
+# App Center's start check expects a live main process; `run` starts compose
+# and keeps a supervisor process alive. ExecStop tears the containers down.
+Type=simple
 WorkingDirectory=/usr/local/pgbackweb
 ExecStartPre=+/bin/sh -c 'command -v docker >/dev/null 2>&1 || ls /Volume*/@apps/DockerEngine/dockerd/bin/docker >/dev/null 2>&1'
 ExecStartPre=+/bin/mkdir -p /usr/local/pgbackweb/data /usr/local/pgbackweb/backups /usr/local/pgbackweb/pgdata /usr/local/pgbackweb/logs
 ExecStartPre=+/bin/chown -R 1000:1000 /usr/local/pgbackweb/data /usr/local/pgbackweb/backups
 ExecStartPre=+/bin/chown -R 999:999 /usr/local/pgbackweb/pgdata
-ExecStart=/usr/local/pgbackweb/bin/pgbackweb up
+ExecStart=/usr/local/pgbackweb/bin/pgbackweb run
 ExecStop=/usr/local/pgbackweb/bin/pgbackweb down
 TimeoutStartSec=600
 TimeoutStopSec=180
